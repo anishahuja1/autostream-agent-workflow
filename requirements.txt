@@ -1,0 +1,17 @@
+# Core LangGraph + LangChain stack
+langgraph>=0.2.28
+langchain>=0.3.7
+langchain-core>=0.3.17
+langchain-google-genai>=2.0.4
+
+# Google Generative AI SDK
+google-generativeai>=0.8.3
+
+# Environment variable management
+python-dotenv>=1.0.1
+
+# Type annotation backports (Python 3.9 compatibility)
+typing-extensions>=4.12.2
+
+# Numeric (pre-built wheel, no compiler needed)
+numpy>=2.0.0
