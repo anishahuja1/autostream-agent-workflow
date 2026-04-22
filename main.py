@@ -40,7 +40,7 @@ def print_banner() -> None:
     banner = f"""
 {CYAN}{BOLD}+==============================================================+
 |       AutoStream - Social-to-Lead Agentic Workflow           |
-|          Powered by LangGraph + Gemini 1.5 Flash             |
+| Powered by LangGraph + Gemini 2.0 Flash             |
 +==============================================================+{RESET}
 
 {YELLOW}Type your message and press Enter.  Type 'quit' or 'exit' to stop.{RESET}

@@ -51,8 +51,10 @@ def _build_llm() -> ChatGoogleGenerativeAI:
             "GOOGLE_API_KEY is not set. "
             "Please copy .env.example to .env and add your key."
         )
+    # gemini-2.5-flash: latest Flash model, confirmed available via ListModels.
+    # Change this to "gemini-2.0-flash-lite" if you hit quota limits.
     return ChatGoogleGenerativeAI(
-        model="gemini-1.5-flash",
+        model="gemini-2.5-flash",
         google_api_key=api_key,
         temperature=0.3,
     )
@@ -267,8 +269,12 @@ def respond_node(state: AgentState) -> AgentState:
             )
     elif state.get("rag_context"):
         context_block = (
-            f"[KNOWLEDGE BASE CONTEXT]:\n{state['rag_context']}\n\n"
-            "Use ONLY the above context to answer the user's question accurately."
+            f"[KNOWLEDGE BASE CONTEXT - AUTHORITATIVE DATA]:\n"
+            f"{state['rag_context']}\n\n"
+            "INSTRUCTION: The above is AutoStream's OFFICIAL knowledge base. "
+            "Answer the user's question DIRECTLY and SPECIFICALLY using this data. "
+            "Do NOT say you lack information — all the information you need is above. "
+            "Mention specific prices, features, and policies from the context."
         )
 
     # Assemble messages for the LLM
@@ -293,11 +299,11 @@ def _route_after_classify(state: AgentState) -> str:
     if state.get("lead_collection_active") and not state.get("lead_captured"):
         return "lead_qualify"
     intent = state.get("intent", "other")
-    if intent == "product_inquiry" or intent == "greeting":
+    if intent == "product_inquiry":   # Only RAG for actual product questions
         return "rag"
     if intent == "high_intent":
         return "lead_qualify"
-    return "respond"
+    return "respond"  # greeting and other go straight to respond
 
 
 def _route_after_qualify(state: AgentState) -> str:

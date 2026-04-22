@@ -71,8 +71,9 @@ def _flatten_kb(kb: dict) -> List[Tuple[str, str]]:
 
 def _keyword_score(query: str, text: str) -> int:
     """Simple keyword overlap scorer (no external embeddings needed)."""
-    query_words = set(query.lower().split())
-    text_words = set(text.lower().split())
+    import re
+    query_words = set(re.findall(r'\b\w+\b', query.lower()))
+    text_words = set(re.findall(r'\b\w+\b', text.lower()))
     return len(query_words & text_words)
 
 
