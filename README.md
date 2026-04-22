@@ -4,6 +4,8 @@
 
 A production-grade Conversational AI Agent that converts social media conversations into qualified business leads using **LangGraph**, **Gemini 1.5 Flash**, and a local RAG knowledge base.
 
+<img width="558" height="421" alt="image" src="https://github.com/user-attachments/assets/96177960-cde9-40ed-adaf-29f08e1fdd1c" />
+
 ---
 
 ## Table of Contents
